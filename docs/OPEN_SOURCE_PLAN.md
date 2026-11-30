@@ -8,7 +8,15 @@ Research existing adopted tools; audit the personal prototype; implement a reusa
 - [x] Add MIT license, community/security docs, architecture/testing/release guidance and bug/PR templates.
 - [x] Implement deterministic versioned packaging, checksums, archive assertions and cross-platform workflows.
 - [x] Run final local verification and review publication contents (32 tests; deterministic archive; synthetic Chrome options preview).
-- [ ] Publish public source, verify remote CI and release preview artifacts.
-- [ ] Record published URLs and final verification outcomes.
+- [x] Publish public source, verify remote CI and release preview artifacts.
+- [x] Record published URLs and final verification outcomes.
+
+## Outcome
+
+- [Public MIT repository](https://github.com/franacc12312/focus-anti-scroll).
+- [Download 0.1.0 preview](https://github.com/franacc12312/focus-anti-scroll/releases/tag/v0.1.0): ZIP and SHA-256, downloaded and verified against the local package.
+- [CI](https://github.com/franacc12312/focus-anti-scroll/actions/runs/46501693784): 32 tests on all six Linux/macOS/Windows × Node 22/24 combinations. All six ZIPs are identical.
+- [Release workflow](https://github.com/franacc12312/focus-anti-scroll/actions/runs/46501952752): passed on the reviewed tag.
+- Private vulnerability reporting enabled; community templates and monthly dependency checks configured.
 
 Live-site installation and acceptance are tracked separately in [VALIDATION.md](../VALIDATION.md).
