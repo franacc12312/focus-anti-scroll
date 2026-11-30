@@ -1,0 +1,29 @@
+{
+  "name": "focus-anti-scroll",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Always-on, local-only feed blocking for Instagram, X and YouTube.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs",
+    "preview": "node scripts/preview.mjs",
+    "check": "node scripts/check.mjs",
+    "package": "npm run check && node scripts/package.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "fflate": "0.8.3",
+    "happy-dom": "21.0.4"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/franacc12312/focus-anti-scroll.git"
+  },
+  "bugs": {
+    "url": "https://github.com/franacc12312/focus-anti-scroll/issues"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "extensionName": {
+    "message": "Focus — Anti-scroll"
+  },
+  "extensionDescription": {
+    "message": "Keep stories, messages and search. Remove distracting feeds on Instagram, X and YouTube. Always on, no tracking."
+  },
+  "optionsTitle": {
+    "message": "Focus · Your timelines"
+  },
+  "alwaysOn": {
+    "message": "Always on"
+  },
+  "eyebrow": {
+    "message": "LESS NOISE, MORE INTENTION"
+  },
+  "headline": {
+    "message": "Choose what you see."
+  },
+  "intro": {
+    "message": "Keep your messages, stories and search. Leave distracting feeds behind."
+  },
+  "permanentBlocks": {
+    "message": "Always-on blocks"
+  },
+  "instagramSummary": {
+    "message": "Stories, without the home feed or Reels feed."
+  },
+  "xSummary": {
+    "message": "Your timelines. No For You."
+  },
+  "youtubeSummary": {
+    "message": "No home feed, Shorts or recommendations."
+  },
+  "timelines": {
+    "message": "Your timelines"
+  },
+  "syncHint": {
+    "message": "Only saved preferences sync"
+  },
+  "discoveryIntro": {
+    "message": "Tabs from the top of X Home appear here automatically. Choose which to allow and where to start. You can also add lists by URL."
+  },
+  "setupNote": {
+    "message": "Open X Home to discover your timelines. Following is the initial destination; choose any detected tab as your default."
+  },
+  "allowedTimelines": {
+    "message": "Allowed timelines"
+  },
+  "allowFollowing": {
+    "message": "Allow Following"
+  },
+  "following": {
+    "message": "Following"
+  },
+  "followingHint": {
+    "message": "Only accounts you follow"
+  },
+  "listName": {
+    "message": "Name"
+  },
+  "listNamePlaceholder": {
+    "message": "My list"
+  },
+  "listUrl": {
+    "message": "List URL or ID"
+  },
+  "addList": {
+    "message": "Add list"
+  },
+  "listHelp": {
+    "message": "Optional: up to 30 timelines, including automatically discovered tabs."
+  },
+  "openXIn": {
+    "message": "Open X in"
+  },
+  "keepOne": {
+    "message": "At least one timeline must remain allowed. For You stays blocked."
+  },
+  "save": {
+    "message": "Save changes"
+  },
+  "privacySummary": {
+    "message": "No analytics or servers. Discovered tab names stay on this device until you save them. Saved preferences use Chrome Sync."
+  },
+  "privacy": {
+    "message": "Privacy"
+  },
+  "unsaved": {
+    "message": "Unsaved changes."
+  },
+  "lastTimeline": {
+    "message": "Keep at least one timeline allowed."
+  },
+  "detected": {
+    "message": "Discovered on X Home"
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "removeList": {
+    "message": "Remove $1"
+  },
+  "removeLast": {
+    "message": "Allow another timeline before removing this one."
+  },
+  "allowAnother": {
+    "message": "Add an allowed list before blocking Following."
+  },
+  "invalidUrl": {
+    "message": "Enter a numeric ID or a valid https://x.com/i/lists/ID URL."
+  },
+  "nameRequired": {
+    "message": "Choose a name for the list."
+  },
+  "duplicateList": {
+    "message": "That list is already added."
+  },
+  "listLimit": {
+    "message": "You can save up to 30 timelines."
+  },
+  "listAdded": {
+    "message": "List added. Save your changes to apply it."
+  },
+  "pendingList": {
+    "message": "Add the pending list or clear its fields before saving."
+  },
+  "saved": {
+    "message": "Saved. Changes now apply in X."
+  },
+  "saveFailed": {
+    "message": "Could not save. $1"
+  },
+  "loadFailed": {
+    "message": "Could not read preferences. Open this page from the extension options and reload."
+  },
+  "discovered": {
+    "message": "Timelines discovered on X."
+  },
+  "settingsTooLarge": {
+    "message": "Settings are too large. Remove some lists or shorten their names."
+  },
+  "configure": {
+    "message": "Configure X timelines"
+  },
+  "popupDetail": {
+    "message": "Less feed. More intention."
+  },
+  "backupTitle": {
+    "message": "Backup and support"
+  },
+  "backupHint": {
+    "message": "Exports include list names and IDs. Keep them private. Importing stages changes for review; nothing is saved until you click Save."
+  },
+  "export": {
+    "message": "Export saved settings"
+  },
+  "import": {
+    "message": "Import settings"
+  },
+  "diagnostics": {
+    "message": "Create anonymous diagnostics"
+  },
+  "diagnosticsHint": {
+    "message": "Only version, language and counts. No URLs, list names, IDs, account details or browsing history."
+  },
+  "exported": {
+    "message": "Saved settings exported."
+  },
+  "imported": {
+    "message": "Settings imported for review. Save to apply."
+  },
+  "invalidImport": {
+    "message": "Invalid or unsupported settings file."
+  },
+  "operationFailed": {
+    "message": "Could not complete the operation. $1"
+  },
+  "concurrentChange": {
+    "message": "Settings changed in another window. Reload before saving to avoid overwriting them."
+  },
+  "forget": {
+    "message": "Forget detected tabs"
+  },
+  "forgotten": {
+    "message": "Local discovery cleared. Saved preferences are unchanged. Reload X Home to discover again."
+  },
+  "listFallback": {
+    "message": "List"
+  }
+}

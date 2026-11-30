@@ -1,0 +1,191 @@
+{
+  "extensionName": {
+    "message": "Focus — Anti-scroll"
+  },
+  "extensionDescription": {
+    "message": "Conservá historias, mensajes y búsquedas. Ocultá feeds en Instagram, X y YouTube. Siempre activo, sin rastreo."
+  },
+  "optionsTitle": {
+    "message": "Focus · Tus cronologías"
+  },
+  "alwaysOn": {
+    "message": "Siempre activo"
+  },
+  "eyebrow": {
+    "message": "MENOS RUIDO, MÁS INTENCIÓN"
+  },
+  "headline": {
+    "message": "Elegí qué querés ver."
+  },
+  "intro": {
+    "message": "Conservá tus mensajes, historias y búsquedas. Dejá afuera los feeds que distraen."
+  },
+  "permanentBlocks": {
+    "message": "Bloqueos permanentes"
+  },
+  "instagramSummary": {
+    "message": "Historias, sin feed de inicio ni feed de Reels."
+  },
+  "xSummary": {
+    "message": "Tus cronologías. Sin «Para ti»."
+  },
+  "youtubeSummary": {
+    "message": "Sin feed de inicio, Shorts ni sugerencias."
+  },
+  "timelines": {
+    "message": "Tus cronologías"
+  },
+  "syncHint": {
+    "message": "Solo se sincronizan preferencias guardadas"
+  },
+  "discoveryIntro": {
+    "message": "Las pestañas del inicio de X aparecen acá automáticamente. Elegí cuáles permitir y dónde empezar. También podés agregar listas por URL."
+  },
+  "setupNote": {
+    "message": "Abrí el inicio de X para detectar tus cronologías. El inicio predeterminado es Siguiendo; podés elegir cualquier pestaña detectada."
+  },
+  "allowedTimelines": {
+    "message": "Cronologías permitidas"
+  },
+  "allowFollowing": {
+    "message": "Permitir Siguiendo"
+  },
+  "following": {
+    "message": "Siguiendo"
+  },
+  "followingHint": {
+    "message": "Solo cuentas que seguís"
+  },
+  "listName": {
+    "message": "Nombre"
+  },
+  "listNamePlaceholder": {
+    "message": "Mi lista"
+  },
+  "listUrl": {
+    "message": "URL o ID de la lista"
+  },
+  "addList": {
+    "message": "Agregar lista"
+  },
+  "listHelp": {
+    "message": "Opcional: hasta 30 cronologías, incluidas las detectadas automáticamente."
+  },
+  "openXIn": {
+    "message": "Abrir X en"
+  },
+  "keepOne": {
+    "message": "Siempre debe quedar una cronología permitida. «Para ti» permanece bloqueado."
+  },
+  "save": {
+    "message": "Guardar cambios"
+  },
+  "privacySummary": {
+    "message": "Sin analítica ni servidores. Los nombres detectados quedan en este dispositivo hasta que los guardás. Las preferencias guardadas usan Chrome Sync."
+  },
+  "privacy": {
+    "message": "Privacidad"
+  },
+  "unsaved": {
+    "message": "Cambios sin guardar."
+  },
+  "lastTimeline": {
+    "message": "Dejá al menos una cronología permitida."
+  },
+  "detected": {
+    "message": "Detectada en el inicio de X"
+  },
+  "remove": {
+    "message": "Eliminar"
+  },
+  "removeList": {
+    "message": "Eliminar $1"
+  },
+  "removeLast": {
+    "message": "Permití otra cronología antes de eliminar esta."
+  },
+  "allowAnother": {
+    "message": "Agregá una lista permitida antes de bloquear Siguiendo."
+  },
+  "invalidUrl": {
+    "message": "Pegá un ID numérico o una URL https://x.com/i/lists/ID válida."
+  },
+  "nameRequired": {
+    "message": "Elegí un nombre para la lista."
+  },
+  "duplicateList": {
+    "message": "Esa lista ya está agregada."
+  },
+  "listLimit": {
+    "message": "Podés guardar hasta 30 cronologías."
+  },
+  "listAdded": {
+    "message": "Lista agregada. Guardá los cambios para aplicarla."
+  },
+  "pendingList": {
+    "message": "Agregá la lista pendiente o vaciá sus campos antes de guardar."
+  },
+  "saved": {
+    "message": "Guardado. Los cambios ya se aplican en X."
+  },
+  "saveFailed": {
+    "message": "No se pudo guardar. $1"
+  },
+  "loadFailed": {
+    "message": "No se pudieron leer las preferencias. Abrí esta página desde las opciones de la extensión y volvé a cargarla."
+  },
+  "discovered": {
+    "message": "Cronologías detectadas en X."
+  },
+  "settingsTooLarge": {
+    "message": "La configuración es demasiado grande. Eliminá algunas listas o acortá sus nombres."
+  },
+  "configure": {
+    "message": "Configurar cronologías de X"
+  },
+  "popupDetail": {
+    "message": "Menos feed. Más intención."
+  },
+  "backupTitle": {
+    "message": "Copia de seguridad y soporte"
+  },
+  "backupHint": {
+    "message": "Las copias incluyen nombres e IDs de listas. Mantenelas privadas. Importar prepara cambios para revisar; solo se aplican al guardar."
+  },
+  "export": {
+    "message": "Exportar configuración guardada"
+  },
+  "import": {
+    "message": "Importar configuración"
+  },
+  "diagnostics": {
+    "message": "Crear diagnóstico anónimo"
+  },
+  "diagnosticsHint": {
+    "message": "Solo versión, idioma y cantidades. Sin URLs, nombres de listas, IDs, datos de cuenta ni historial."
+  },
+  "exported": {
+    "message": "Configuración guardada exportada."
+  },
+  "imported": {
+    "message": "Configuración importada para revisar. Guardá para aplicarla."
+  },
+  "invalidImport": {
+    "message": "Archivo de configuración inválido o incompatible."
+  },
+  "operationFailed": {
+    "message": "No se pudo completar la operación. $1"
+  },
+  "concurrentChange": {
+    "message": "La configuración cambió en otra ventana. Recargá antes de guardar para no sobrescribirla."
+  },
+  "forget": {
+    "message": "Olvidar pestañas detectadas"
+  },
+  "forgotten": {
+    "message": "Detección local borrada. Las preferencias guardadas se conservan. Recargá el inicio de X para volver a detectar."
+  },
+  "listFallback": {
+    "message": "Lista"
+  }
+}

@@ -1,0 +1,30 @@
+name: Preview release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+          cache: npm
+      - name: Verify tag matches manifest
+        run: node --input-type=module -e "import fs from 'node:fs'; const v=JSON.parse(fs.readFileSync('manifest.json')).version; if(process.env.RELEASE_TAG !== 'v'+v) process.exit(1);"
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+      - run: npm ci --ignore-scripts
+      - run: npm run package
+      - run: git diff --exit-code
+      - name: Publish preview and checksum
+        run: gh release create "$RELEASE_TAG" dist/*.zip dist/*.sha256 --verify-tag --prerelease --title "Focus $RELEASE_TAG · Public preview" --notes-file CHANGELOG.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}

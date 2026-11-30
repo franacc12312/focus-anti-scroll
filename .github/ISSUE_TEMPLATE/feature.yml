@@ -1,0 +1,19 @@
+name: Scoped improvement
+description: Propose a change that keeps the always-on, local-only purpose.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What user problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior and useful routes to preserve
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Permissions, privacy and testing implications

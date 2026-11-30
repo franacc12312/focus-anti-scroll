@@ -1,0 +1,47 @@
+name: Broken site or missing block
+description: Report a selector, route or preserved-function regression.
+title: '[Site] Short description'
+body:
+  - type: markdown
+    attributes:
+      value: 'Do not include private messages, list exports, account names, cookies or private URLs. Use synthetic examples and redact screenshots.'
+  - type: dropdown
+    id: site
+    attributes:
+      label: Site
+      options: [Instagram, X / Twitter, YouTube, Options / popup]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Extension version and browser version
+      placeholder: 'Focus 0.1.0, Chrome 140'
+    validations:
+      required: true
+  - type: input
+    id: locale
+    attributes:
+      label: Site language and browser UI language
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, expected behavior and actual behavior
+      description: Use route categories such as home, search, story or DM; omit private paths.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Anonymous diagnostics (optional)
+      description: Use the options page diagnostic report. Do not attach exported settings.
+      render: json
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I reloaded the extension and affected site after updating.
+        - label: I checked whether another extension causes a conflict.

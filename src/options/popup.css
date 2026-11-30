@@ -1,0 +1,6 @@
+body { width: 260px; margin: 0; padding: 24px; box-sizing: border-box; background: #111713; color: #e9eee9; font: 14px/1.5 system-ui; }
+h1 { font-size: 23px; display: inline; margin-left: 10px; vertical-align: top; }
+p { color: #d3efb0; }
+.detail { color: #a3b0a6; }
+button { width: 100%; border: 0; border-radius: 6px; padding: 12px; background: #d3efb0; color: #17220f; font-weight: 600; cursor: pointer; }
+button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
