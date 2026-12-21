@@ -24,3 +24,21 @@ Reference review included Control Panel for Twitter commit `102076a04b75630aedfa
 The public preview can be installed and evaluated by contributors. It must not be described as fully verified on live sites until the manual matrix in docs/TESTING.md is completed. Do not commit personal account identifiers, browsing content, local paths or credentials as evidence.
 
 Verified source: `9facc7a04ffd3eee7ddb35c914fcdf9117bf94af` (tag `v0.1.0`). ZIP SHA-256: `9a15bcc38d5f138188a456d14aa60bb53b73e8301d3506da01bd4a15fa0d737d`.
+
+
+## X interface compatibility update (2026-12-21)
+
+The following checks were completed against the logged-in sites on desktop Chrome with the corrected unpacked extension. The checks cover the X sizing-label and indexed-feed fix. The later language-independent fallback and migration changes were tested with synthetic fixtures; they have not yet been retested in the installed extension.
+
+| Gate | Result | Evidence / boundary |
+| --- | --- | --- |
+| X Home | Passed | Built-in recommendation tab and disabled Following hidden; configured default selected automatically on reload and return from profile/search |
+| X allowed timelines | Passed | Two named tabs selected and their posts displayed; feed hidden while returning to Home until an allowed tab was selected |
+| X utilities | Passed | Profile, search results, post composer, chat list and trends visible; no posts or messages sent |
+| Instagram Home | Passed | Four home articles and Reels navigation link hidden; messages link available |
+| YouTube Home and subscriptions | Passed | Home recommendations and Shorts hidden; subscription videos displayed |
+| Options and stored preferences | Synthetic only | Duplicate-label migration and canonical labels checked locally; extension management/options and actual storage were inaccessible to browser automation |
+| Latest source validation | Passed locally | 38 automated tests, manifest/permissions/local-only checks, deterministic package and checksum |
+| Latest GitHub CI | Pending | Previous public preview CI evidence above is historical; the new commit needs its own CI run |
+
+Chrome version was not retrieved. This is partial live acceptance, with additional manual scenarios still pending in [docs/TESTING.md](docs/TESTING.md). No private account identifiers or browsing content are included.

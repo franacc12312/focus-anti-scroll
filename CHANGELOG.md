@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Fix duplicate timeline labels in the updated X interface and hide its new indexed feed until an allowed timeline is selected.
+- Recover preferences saved with duplicated timeline IDs without automatically rewriting Chrome Sync.
+- Keep unidentified legacy recommendation tabs blocked when native identifiers or supported labels are unavailable.
+- Use saved preferences to migrate legacy automatic defaults without topic-specific rules.
+- Document the manual GitHub download and update process.
+
 ## 0.1.0 — 2026-11-30 (public preview)
 
 - Always-on Instagram home/Reels-feed, X For You and YouTube recommendation/Shorts blocking.

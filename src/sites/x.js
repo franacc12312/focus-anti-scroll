@@ -11,23 +11,57 @@
   let chooseDefault = true;
   let discoverySignature = '';
   let discoveryTimer;
-  const tabKind = tab => {
-    const nativeKind = tab.getAttribute('data-pinned-timeline');
-    if (nativeKind === 'for-you' || nativeKind === 'following') return nativeKind;
-    const name = (tab.textContent || tab.getAttribute('aria-label') || '').trim();
-    if (C.forYou.test(name)) return 'for-you';
-    if (C.following.test(name)) return 'following';
-    const link = tab.matches(C.link) ? tab : tab.querySelector(C.link);
-    const id = link && F.listId(new URL(link.href, location.href).href);
-    if (id) return id;
-    // X can render pinned list tabs as buttons rather than links.
-    const matches = settings.lists.filter(list => list.label.normalize('NFC').toLowerCase() === name.normalize('NFC').toLowerCase());
-    return matches.length === 1 ? matches[0].id : F.tabId(name);
+  // X renders an aria-hidden sizing copy beside the actual label. innerText
+  // also includes that copy when Focus has already hidden the whole button.
+  const labelText = node => {
+    if (node.nodeType === Node.TEXT_NODE) return node.nodeValue;
+    if (node.nodeType !== Node.ELEMENT_NODE || node.matches('[aria-hidden="true"], [hidden], svg')) return '';
+    return Array.from(node.childNodes, labelText).join('');
   };
-  const allowed = kind => kind === 'following' ? settings.followingAllowed : settings.lists.some(list => list.id === kind && list.enabled);
+  const tabName = tab => labelText(tab).trim() || tab.getAttribute('aria-label')?.trim() || '';
+  const classifyTabs = () => {
+    const groups = new Map();
+    for (const tab of document.querySelectorAll(C.tabs)) {
+      const group = tab.closest('[role="tablist"]');
+      const native = tab.getAttribute('data-pinned-timeline');
+      const link = tab.matches(C.link) ? tab : tab.querySelector(C.link);
+      const kind = native === 'for-you' || native === 'following' ? native : link && F.listId(link.href);
+      const entry = { tab, name: tabName(tab), kind: kind || null };
+      if (!groups.has(group)) groups.set(group, []);
+      groups.get(group).push(entry);
+    }
+    for (const entries of groups.values()) {
+      // Recognize legacy text labels only when they are unique in the tab bar.
+      for (const [kind, pattern] of [['for-you', C.forYou], ['following', C.following]]) {
+        if (entries.some(entry => entry.kind === kind)) continue;
+        const matches = entries.filter(entry => !entry.kind && pattern.test(entry.name));
+        if (matches.length === 1) matches[0].kind = kind;
+      }
+      // A button without a native identity or list URL could be an untranslated
+      // recommendation tab. Only discover name-based lists after both built-in
+      // tabs are positively identified in the same navigation bar.
+      const complete = ['for-you', 'following'].every(kind => entries.filter(entry => entry.kind === kind).length === 1);
+      if (!complete) continue;
+      for (const entry of entries) {
+        if (entry.kind || !entry.name) continue;
+        const matches = settings.lists.filter(list => list.label.normalize('NFC').toLowerCase() === entry.name.normalize('NFC').toLowerCase());
+        entry.kind = matches.length === 1 ? matches[0].id : F.tabId(entry.name);
+      }
+    }
+    return [...groups.values()].flat();
+  };
+  const allowed = kind => kind === 'following' ? settings.followingAllowed : kind !== null && kind !== 'for-you' && settings.lists.some(list => list.id === kind && list.enabled);
   const discover = tabs => {
-    const found = tabs.map(tab => ({ id: tabKind(tab), label: tab.textContent.trim().slice(0, 60), enabled: true }))
-      .filter(item => item.label && item.id !== 'following' && item.id !== 'for-you').slice(0, F.MAX_LISTS);
+    const found = tabs.map(({ tab, kind, name }) => {
+      const item = { id: kind, label: name.slice(0, 60), enabled: true };
+      const legacyName = tab.textContent.trim();
+      // Keep evidence of the old sizing-copy ID in local discovery so saved
+      // preferences can be read correctly without rewriting Sync automatically.
+      if (F.isTabId(kind) && legacyName === name + name && F.tabId(legacyName) !== kind) {
+        item.legacyId = F.tabId(legacyName);
+      }
+      return item;
+    }).filter(item => item.id && item.label && item.id !== 'following' && item.id !== 'for-you').slice(0, F.MAX_LISTS);
     if (!found.length) return;
     const signature = JSON.stringify(found);
     if (signature === discoverySignature) return;
@@ -50,25 +84,23 @@
       chooseDefault = true;
     }
     if (!ready) return;
-    const tabs = [...document.querySelectorAll(C.tabs)];
+    const tabs = classifyTabs();
     if (home) discover(tabs);
     const target = F.xRedirect(url, settings);
     F.attr(document.documentElement, 'data-focus-x-list-blocked', target && !home ? '' : null);
     if (target) { location.replace(target); return; }
-    for (const tab of tabs) {
-      const kind = tabKind(tab);
+    for (const { tab, kind } of tabs) {
       F.attr(tab, 'data-focus-x-hidden', home && !allowed(kind) ? '' : null);
     }
     if (home) {
-      const selected = tabs.find(tab => tab.getAttribute('aria-selected') === 'true');
+      const selectedKind = tabs.find(({ tab }) => tab.getAttribute('aria-selected') === 'true')?.kind;
       const requestedTab = url.searchParams.get('focusTab');
       const requested = requestedTab && allowed(requestedTab) ? requestedTab : settings.followingAllowed && url.searchParams.get('focus') === 'following' ? 'following' : F.effectiveDefault(settings);
-      const selectedKind = selected && tabKind(selected);
       if (chooseDefault && selectedKind === requested) chooseDefault = false;
-      const isAllowed = selected && allowed(selectedKind) && !chooseDefault;
+      const isAllowed = allowed(selectedKind) && !chooseDefault;
       F.attr(document.documentElement, 'data-focus-x-allowed', isAllowed ? '' : null);
       if (!isAllowed) {
-        const destination = tabs.find(tab => tabKind(tab) === requested);
+        const destination = tabs.find(({ kind }) => kind === requested)?.tab;
         if (destination && (destination !== lastClickedTab || Date.now() - lastClick > 1000)) {
           lastClick = Date.now();
           lastClickedTab = destination;
@@ -117,10 +149,11 @@
   const guardTab = event => {
     if (!F.isXHome(new URL(location.href))) return;
     const tab = event.target.closest?.(C.tab);
-    if (tab && tab.closest(C.primary) && !allowed(tabKind(tab))) {
+    const entry = tab && classifyTabs().find(item => item.tab === tab);
+    if (entry && !allowed(entry.kind)) {
       event.preventDefault();
       event.stopImmediatePropagation();
-    } else if (!selectingDefault && event.type === 'click' && tab && tab.closest(C.primary)) {
+    } else if (!selectingDefault && event.type === 'click' && entry) {
       // A deliberate allowed selection also recovers a renamed/missing default tab.
       chooseDefault = false;
     }

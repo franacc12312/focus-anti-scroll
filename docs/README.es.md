@@ -8,12 +8,18 @@ Conservá historias, mensajes y búsquedas. Sacá los feeds que distraen.
 
 ## Instalación
 
-1. Descargá `focus-0.1.0.zip` desde Releases y descomprimilo en una carpeta permanente.
+1. Descargá el último archivo `focus-*.zip` desde Releases y descomprimilo en una carpeta permanente.
 2. Abrí `chrome://extensions`, activá **Modo de desarrollador → Cargar descomprimida** y elegí la carpeta que contiene `manifest.json`.
 3. Recargá Instagram, X y YouTube. Abrí el ícono de Focus → **Configurar cronologías de X**.
-4. Visitá el inicio de X: sus pestañas aparecen automáticamente en opciones. El inicio predeterminado es **Siguiendo**. Elegí cualquier pestaña, incluida Cripto si la tenés, y guardá.
+4. Visitá el inicio de X: sus pestañas aparecen automáticamente en opciones. El inicio predeterminado es **Siguiendo**. Elegí cualquier pestaña detectada y guardá.
 
-No hace falta Node para instalar. Al actualizar los archivos, recargá la extensión y las páginas. Las extensiones descomprimidas no se actualizan solas. Todavía no hay publicación oficial en Chrome Web Store.
+No hace falta Node para instalar. Las extensiones descomprimidas no se actualizan solas. Todavía no hay publicación oficial en Chrome Web Store.
+
+### Actualizar una instalación existente
+
+1. Descargá el último ZIP y su checksum SHA-256 desde [Releases](https://github.com/franacc12312/focus-anti-scroll/releases).
+2. Descomprimilo sobre la carpeta de la extensión existente, manteniendo la misma ubicación del archivo `manifest.json`.
+3. En `chrome://extensions`, usá el botón de recarga de Focus y después recargá las pestañas abiertas. Evitá desinstalar la extensión o cargar una segunda copia para conservar tus preferencias.
 
 ## Comportamiento
 
@@ -30,6 +36,8 @@ Siempre activo, sin pausa, analítica, backend ni peticiones de red de la extens
 Los nombres de pestañas detectadas se guardan **localmente**. Solo al guardar preferencias se sincronizan esos nombres/IDs y tus elecciones mediante Chrome Sync. No se leen mensajes ni publicaciones para detectar listas. [Política de privacidad](../PRIVACY.md).
 
 Podés exportar/importar JSON. Las copias incluyen nombres e IDs: mantenelas privadas. Importar solo prepara cambios; **Guardar** los aplica. El diagnóstico anónimo incluye versión, idioma y cantidades; no se envía automáticamente.
+
+La configuración predeterminada que ya elegiste se conserva. Los antiguos valores automáticos se resuelven usando la primera lista habilitada previamente guardada o Siguiendo si no hay ninguna. En una interfaz de X antigua sin identificadores nativos, las pestañas que no se pueden identificar se mantienen bloqueadas hasta reconocer las dos cronologías básicas.
 
 Si cambiás de cuenta de X dentro del mismo perfil del navegador, revisá las preferencias y usá **Olvidar pestañas detectadas** si hace falta. No se pretende separar automáticamente cuentas.
 

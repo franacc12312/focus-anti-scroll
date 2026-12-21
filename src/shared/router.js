@@ -24,7 +24,7 @@
     });
     const observe = () => observer.observe(document, {
       subtree: true, childList: true, characterData: true, attributes: true,
-      attributeFilter: ['href', 'role', 'aria-selected', 'aria-checked', 'aria-label', 'data-testid', 'data-pinned-timeline', 'data-page-header', 'page-subtype', 'hidden']
+      attributeFilter: ['href', 'role', 'aria-selected', 'aria-checked', 'aria-label', 'aria-hidden', 'data-testid', 'data-pinned-timeline', 'data-page-header', 'page-subtype', 'hidden']
     });
     observe();
     // History patching in an isolated content-script world misses page pushState.

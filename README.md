@@ -18,12 +18,18 @@ Always on. No pause button, account, analytics, server, remote code, or extensio
 
 ## Install without building
 
-1. Download `focus-0.1.0.zip` from [Releases](https://github.com/franacc12312/focus-anti-scroll/releases) and extract it to a permanent folder.
+1. Download the latest versioned `focus-*.zip` from [Releases](https://github.com/franacc12312/focus-anti-scroll/releases) and extract it to a permanent folder.
 2. Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select the extracted folder containing `manifest.json`.
 3. Reload already-open site tabs. Open the Focus toolbar popup → **Configure X timelines**.
 4. Visit X Home. Its top tabs appear automatically in options. **Following is the initial destination**; choose any detected tab or add a list URL/ID, then save.
 
-No Node installation is needed to use a release. After updating extracted files, reload the extension and affected tabs. Chrome does not automatically update unpacked extensions. Use only releases from this repository; there is no official Web Store listing yet.
+No Node installation is needed to use a release. Chrome does not automatically update unpacked extensions. Use only releases from this repository; there is no official Web Store listing yet.
+
+### Update an existing installation
+
+1. Download the latest ZIP and its SHA-256 checksum from [Releases](https://github.com/franacc12312/focus-anti-scroll/releases).
+2. Extract the ZIP over the existing extension folder, keeping the same directory that contains `manifest.json`.
+3. In `chrome://extensions`, use the reload button on the existing Focus installation, then reload open site tabs. Do not uninstall or load a second copy if you want to keep your existing preferences.
 
 ### Compatibility
 
@@ -41,7 +47,8 @@ Tab names are read from the visible home navigation, not an account API. Discove
 - Saved list-ID defaults redirect to `/i/lists/ID`. Button-only tabs are selected on `/home`.
 - Export/import is local JSON. Import previews changes; **Save** applies them. Backups contain list names/IDs and should be kept private.
 - Anonymous diagnostics contain version, language and counts only, and are never sent automatically.
-- The personal prototype's saved automatic Crypto/Cripto preference migrates to an explicit choice. New installations have no topic-specific preference.
+- Existing explicit defaults are preserved. Legacy automatic defaults resolve to the first enabled list already saved by the user, or Following when no saved list is available. New installations have no topic-specific preference.
+- On updated X layouts, the native identifiers distinguish For You and Following regardless of the interface language. On older layouts, unidentified button-only tabs stay blocked until both built-in tabs can be recognized. Lists with valid numeric IDs remain supported.
 
 ## Known limits
 

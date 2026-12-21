@@ -221,3 +221,135 @@ test('Router observes URL-only changes, mutations and bfcache restore', async ()
     assert.deepEqual(paths, ['/', '/second', '/restored']);
   } finally { await h.close(); }
 });
+
+const xLayeredTabs = `<main><header data-page-header><div role="tablist">
+  <button role="tab" aria-selected="true" data-pinned-timeline="for-you"><span aria-hidden="true">Para ti</span><span>Para ti</span></button>
+  <button role="tab" aria-selected="false" data-pinned-timeline="following"><span aria-hidden="true">Siguiendo</span><span>Siguiendo</span></button>
+  <button role="tab" aria-selected="false"><span><span aria-hidden="true"><svg></svg>Cripto</span><span><svg aria-hidden="true"></svg>Cripto</span></span></button>
+  <button role="tab" aria-selected="false"><span aria-hidden="true">Alfa</span><span>Alfa</span></button>
+  <button role="tab" aria-selected="false"><span aria-hidden="true">Bora Bora</span><span>Bora Bora</span></button>
+</div></header><form id="composer">Compose</form>
+<section id="feed" aria-labelledby="heading"><h2 id="heading">Tu cronología de inicio</h2>
+<div><ul><li data-index="0"><div role="article" data-href="/test/status/1">Post</div></li></ul></div></section>
+</main><aside><section aria-labelledby="other" id="trends"><h2 id="other">Trends</h2><ul><li>Topic</li></ul></section></aside>`;
+
+test('X ignores hidden sizing labels for selection, disabled tabs and local discovery', async () => {
+  const stored = { focusSettings: { version: 2, defaultTimeline: 'tab:cripto', followingAllowed: false,
+    lists: [{ id: 'tab:cripto', label: 'Cripto', enabled: true }, { id: 'tab:alfa', label: 'Alfa', enabled: false }] } };
+  const h = await setup('https://x.com/home', xLayeredTabs, stored, {
+    focusDiscoveredTimelines: [{ id: 'tab:criptocripto', label: 'CriptoCripto', enabled: true }]
+  });
+  try {
+    const tabs = wireTabs(h);
+    await h.site('x');
+    assert.equal(tabs[2].getAttribute('aria-selected'), 'true');
+    for (const i of [0, 1, 3]) assert(tabs[i].hasAttribute('data-focus-x-hidden'));
+    tabs[3].click();
+    assert.equal(tabs[2].getAttribute('aria-selected'), 'true');
+    assert(h.document.documentElement.hasAttribute('data-focus-x-allowed'));
+    await h.tick(650);
+    assert.deepEqual(h.localStored.focusDiscoveredTimelines.map(t => t.label), ['Cripto', 'Alfa', 'Bora Bora']);
+    assert.equal(stored.focusSettings.defaultTimeline, 'tab:cripto');
+    assert.deepEqual(h.errors, []);
+  } finally { await h.close(); }
+});
+
+test('X hides the indexed Home feed until selection succeeds, while preserving composer and trends', async () => {
+  const h = await setup('https://x.com/home', xLayeredTabs);
+  const visibility = id => {
+    // X remounts the timeline on navigation. Recreate it so happy-dom also
+    // invalidates its cached :has() match when only the root markers change.
+    const node = h.document.getElementById(id);
+    const next = node.cloneNode(true);
+    node.replaceWith(next);
+    return h.window.getComputedStyle(next).visibility;
+  };
+  try {
+    await h.site('x');
+    assert.equal(visibility('feed'), 'hidden');
+    for (const id of ['composer', 'trends']) assert.notEqual(visibility(id), 'hidden');
+    const tabs = wireTabs(h);
+    tabs[1].click();
+    await h.tick();
+    assert.notEqual(visibility('feed'), 'hidden');
+    tabs[1].setAttribute('aria-selected', 'false');
+    tabs[0].setAttribute('aria-selected', 'true');
+    await h.tick();
+    assert.equal(visibility('feed'), 'hidden');
+    h.window.history.pushState({}, '', '/search?q=example');
+    await h.tick(300);
+    assert.notEqual(visibility('feed'), 'hidden');
+  } finally { await h.close(); }
+});
+
+test('X repairs saved sizing-copy IDs without changing the stored preferences', async () => {
+  const prefs = { version: 2, defaultTimeline: 'tab:criptocripto', followingAllowed: false, lists: [
+    { id: 'tab:criptocripto', label: 'CriptoCripto', enabled: true },
+    { id: 'tab:alfaalfa', label: 'AlfaAlfa', enabled: false }
+  ] };
+  const h = await setup('https://x.com/home', xLayeredTabs, { focusSettings: prefs });
+  try {
+    const tabs = wireTabs(h);
+    await h.site('x');
+    assert.equal(tabs[2].getAttribute('aria-selected'), 'true');
+    assert(tabs[0].hasAttribute('data-focus-x-hidden'));
+    assert(tabs[1].hasAttribute('data-focus-x-hidden'));
+    assert(tabs[3].hasAttribute('data-focus-x-hidden'));
+    assert(h.document.documentElement.hasAttribute('data-focus-x-allowed'));
+    await h.tick(650);
+    const settings = await h.F.readSettings();
+    assert.equal(settings.defaultTimeline, 'tab:cripto');
+    assert.equal(settings.followingAllowed, false);
+    assert.deepEqual(Array.from(settings.lists, ({ id, label, enabled }) => [id, label, enabled]), [
+      ['tab:cripto', 'Cripto', true], ['tab:alfa', 'Alfa', false], ['tab:bora bora', 'Bora Bora', true]
+    ]);
+    assert.deepEqual(h.stored.focusSettings, prefs);
+    assert.deepEqual(h.errors, []);
+  } finally { await h.close(); }
+});
+
+test('X refuses to discover unknown recommendation tabs on legacy layouts with unsupported labels', async () => {
+  const h = await setup('https://x.com/home', '<main><header data-page-header><div role="tablist"><button role="tab" aria-selected="true">Localized recommendations</button><button role="tab" aria-selected="false">Following</button><button role="tab" aria-selected="false">Research</button><a role="tab" aria-selected="false" href="/i/lists/123">Verified list</a></div></header><section aria-labelledby="title"><h2 id="title">Feed</h2><ul><li data-index="0">Post</li></ul></section></main>', {
+    focusSettings: { version: 2, followingAllowed: true, defaultTimeline: 'following', lists: [
+      { id: 'tab:localized recommendations', label: 'Localized recommendations', enabled: true }
+    ] }
+  });
+  try {
+    const tabs = wireTabs(h);
+    await h.site('x');
+    assert.equal(tabs[1].getAttribute('aria-selected'), 'true');
+    for (const index of [0, 2]) assert(tabs[index].hasAttribute('data-focus-x-hidden'));
+    assert(!tabs[3].hasAttribute('data-focus-x-hidden'), 'A verified list URL remains usable');
+    tabs[0].click();
+    assert.equal(tabs[1].getAttribute('aria-selected'), 'true');
+    tabs[1].setAttribute('aria-selected', 'false');
+    tabs[0].setAttribute('aria-selected', 'true');
+    await h.tick();
+    assert(!h.document.documentElement.hasAttribute('data-focus-x-allowed') || tabs[0].getAttribute('aria-selected') === 'false');
+    await h.tick(650);
+    assert.deepEqual(h.localStored.focusDiscoveredTimelines.map(t => t.id), ['123']);
+    assert.deepEqual(h.errors, []);
+  } finally { await h.close(); }
+});
+
+test('X allows custom labels after native built-ins hydrate and treats verified list URLs as lists', async () => {
+  const h = await setup('https://x.com/home', '<main><header data-page-header><div role="tablist"><button role="tab" aria-selected="true">Localized recommendations</button><button role="tab" aria-selected="false">Localized following</button><button role="tab" aria-selected="false">Research</button><a role="tab" aria-selected="false" href="/i/lists/123">Following</a></div></header></main>');
+  try {
+    const tabs = wireTabs(h);
+    await h.site('x');
+    assert(!h.document.documentElement.hasAttribute('data-focus-x-allowed'));
+    assert(tabs[2].hasAttribute('data-focus-x-hidden'));
+    assert(!tabs[3].hasAttribute('data-focus-x-hidden'));
+    tabs[0].setAttribute('data-pinned-timeline', 'for-you');
+    tabs[1].setAttribute('data-pinned-timeline', 'following');
+    await h.tick();
+    assert(tabs[0].hasAttribute('data-focus-x-hidden'));
+    assert.equal(tabs[1].getAttribute('aria-selected'), 'true');
+    assert(!tabs[2].hasAttribute('data-focus-x-hidden'));
+    assert(h.document.documentElement.hasAttribute('data-focus-x-allowed'));
+    tabs[2].click();
+    await h.tick();
+    assert.equal(tabs[2].getAttribute('aria-selected'), 'true');
+    assert.deepEqual(h.errors, []);
+  } finally { await h.close(); }
+});

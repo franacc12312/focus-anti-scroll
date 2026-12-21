@@ -37,15 +37,21 @@ test('Malformed settings cannot disable every timeline; duplicate IDs are remove
   } finally { await h.close(); }
 });
 
-test('Fresh installs default to Following; v1 migration preserves personal Cripto preference', async () => {
+test('Fresh installs default to Following; v1 migration uses saved enabled lists without topic bias', async () => {
   const h = await setup('https://x.com');
   try {
     const discovered = [{ id: 'tab:cripto', label: 'Cripto' }, { id: 'tab:alfa', label: 'Alfa' }];
     const settings = h.F.normalizeSettings(h.F.defaults(), discovered);
     assert.equal(h.F.effectiveDefault(settings), 'following');
-    const migrated = h.F.normalizeSettings({ version: 1, defaultTimeline: 'auto' }, discovered);
-    assert.equal(migrated.defaultTimeline, 'tab:cripto');
+    const migrated = h.F.normalizeSettings({ version: 1, defaultTimeline: 'auto', lists: [
+      { id: 'tab:disabled', label: 'Disabled', enabled: false },
+      { id: 'tab:research', label: 'Research', enabled: true },
+      { id: 'tab:cripto', label: 'Cripto', enabled: true }
+    ] }, discovered);
+    assert.equal(migrated.defaultTimeline, 'tab:research');
     assert.equal(h.F.landingPath(migrated), '/home');
+    assert.equal(h.F.normalizeSettings({ version: 1, defaultTimeline: 'auto' }, discovered).defaultTimeline, 'following');
+    assert.equal(h.F.normalizeSettings({ version: 2, defaultTimeline: 'tab:alfa', lists: discovered }, discovered).defaultTimeline, 'tab:alfa');
     settings.lists[0].enabled = false;
     const merged = h.F.normalizeSettings(settings, discovered);
     assert.equal(merged.lists[0].enabled, false);
@@ -61,5 +67,22 @@ test('X list access redirects only timelines; utilities and management remain al
     for (const path of ['/home?focus=following', '/i/lists/123', '/i/lists/456/members', '/i/lists/create', '/explore', '/messages', '/i/chat', '/notifications', '/someone', '/search?q=hi', '/compose/post']) assert.equal(h.F.xRedirect(new URL(path, 'https://x.com'), settings), null, path);
     settings.followingAllowed = false;
     assert.equal(h.F.xRedirect(new URL('https://x.com/home?focus=following'), settings), '/i/lists/123');
+  } finally { await h.close(); }
+});
+
+test('X sizing-copy compatibility preserves an explicitly saved canonical choice and real repeated names', async () => {
+  const h = await setup('https://x.com');
+  try {
+    const discovery = [{ id: 'tab:alfa', label: 'Alfa', enabled: true, legacyId: 'tab:alfaalfa' }];
+    const prefs = { version: 2, defaultTimeline: 'tab:alfaalfa', followingAllowed: true, lists: [
+      { id: 'tab:alfaalfa', label: 'AlfaAlfa', enabled: true },
+      { id: 'tab:alfa', label: 'Alfa', enabled: false }
+    ] };
+    const repaired = h.F.normalizeSettings(prefs, discovery);
+    assert.deepEqual(Array.from(repaired.lists, ({ id, enabled }) => [id, enabled]), [['tab:alfa', false]]);
+    assert.equal(repaired.defaultTimeline, 'following');
+    const collision = h.F.normalizeSettings(prefs, [...discovery, { id: 'tab:alfaalfa', label: 'AlfaAlfa', enabled: true }]);
+    assert.equal(collision.defaultTimeline, 'tab:alfaalfa');
+    assert.equal(collision.lists.length, 2);
   } finally { await h.close(); }
 });
